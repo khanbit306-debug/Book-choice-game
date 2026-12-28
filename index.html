@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>책 속의 갈림길</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f6fa;
+      color: #24344d;
+      margin: 0;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px #00000010;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .choice {
+      width: 100%;
+      padding: 18px;
+      margin: 8px 0;
+      border: 1px solid #dce3ef;
+      border-radius: 12px;
+      background: white;
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .choice:hover {
+      background: #edf3ff;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #edf3ff;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📚 책 속의 갈림길</h1>
+
+    <h2>돼지책</h2>
+
+    <p>
+      당신의 가족은 집안일을 전혀 도와주지 않습니다.
+      식사와 집안일까지 모두 당신의 몫입니다.
+      당신은 이 집을 떠나겠습니까?
+    </p>
+
+    <h3>당신의 선택은?</h3>
+
+    <button class="choice" onclick="selectChoice('A')">
+      A. 집을 떠난다.
+    </button>
+
+    <button class="choice" onclick="selectChoice('B')">
+      B. 집에 남는다.
+    </button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function selectChoice(choice) {
+      const result = document.getElementById("result");
+
+      if (choice === "A") {
+        result.innerHTML =
+          "<h3>A를 선택했습니다!</h3>" +
+          "<p>당신은 주인공과 같은 선택을 했습니다. " +
+          "당신이 떠나자 가족들은 집안일을 스스로 해야 했습니다.</p>";
+      } else {
+        result.innerHTML =
+          "<h3>B를 선택했습니다!</h3>" +
+          "<p>당신은 집에 남기로 했습니다. " +
+          "하지만 가족들은 여전히 당신을 돕지 않습니다.</p>";
+      }
+
+      result.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
