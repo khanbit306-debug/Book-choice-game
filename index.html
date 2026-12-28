@@ -2,104 +2,325 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>책 속의 갈림길</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책 속의 갈림길</title>
 
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #f4f6fa;
-      color: #24344d;
-      margin: 0;
-      padding: 30px 16px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .container {
-      max-width: 600px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 4px 20px #00000010;
-    }
+body {
+  font-family: sans-serif;
+  background: #f3f5fa;
+  color: #26334a;
+  margin: 0;
+  padding: 24px 14px;
+}
 
-    h1 {
-      text-align: center;
-    }
+.container {
+  max-width: 650px;
+  margin: auto;
+}
 
-    .choice {
-      width: 100%;
-      padding: 18px;
-      margin: 8px 0;
-      border: 1px solid #dce3ef;
-      border-radius: 12px;
-      background: white;
-      font-size: 16px;
-      text-align: left;
-      cursor: pointer;
-    }
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
 
-    .choice:hover {
-      background: #edf3ff;
-    }
+header h1 {
+  font-size: 30px;
+}
 
-    #result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #edf3ff;
-      border-radius: 12px;
-      display: none;
-      line-height: 1.7;
-    }
-  </style>
+header p {
+  color: #68758b;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #00000010;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.book {
+  padding: 16px 10px;
+  border: 1px solid #dce3ef;
+  background: white;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.book:hover {
+  background: #edf3ff;
+}
+
+.choice {
+  width: 100%;
+  padding: 17px;
+  margin: 8px 0;
+  background: white;
+  border: 1px solid #dce3ef;
+  border-radius: 12px;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: #edf3ff;
+}
+
+#story, #result {
+  display: none;
+}
+
+#description {
+  line-height: 1.8;
+  color: #536078;
+}
+
+#result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #edf3ff;
+  line-height: 1.7;
+}
+
+.back {
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: none;
+  background: #263c65;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 380px) {
+  .book-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
+<div class="container">
 
-  <div class="container">
-    <h1>📚 책 속의 갈림길</h1>
+<header>
+  <h1>📚 책 속의 갈림길</h1>
+  <p>당신이라면 어떤 선택을 하겠습니까?</p>
+</header>
 
-    <h2>돼지책</h2>
+<div class="panel" id="menu">
+  <h2>작품 선택하기</h2>
+  <p>이야기를 읽고 원하는 작품을 선택해 보세요.</p>
+  <div class="book-list" id="bookList"></div>
+</div>
 
-    <p>
-      당신의 가족은 집안일을 전혀 도와주지 않습니다.
-      식사와 집안일까지 모두 당신의 몫입니다.
-      당신은 이 집을 떠나겠습니까?
-    </p>
+<div class="panel" id="story">
+  <h2 id="title"></h2>
+  <p id="description"></p>
 
-    <h3>당신의 선택은?</h3>
+  <h3>당신의 선택은?</h3>
 
-    <button class="choice" onclick="selectChoice('A')">
-      A. 집을 떠난다.
-    </button>
+  <button class="choice" id="choiceA"></button>
+  <button class="choice" id="choiceB"></button>
 
-    <button class="choice" onclick="selectChoice('B')">
-      B. 집에 남는다.
-    </button>
+  <div id="result"></div>
 
-    <div id="result"></div>
-  </div>
+  <button class="back" onclick="goBack()">
+    작품 목록으로 돌아가기
+  </button>
+</div>
 
-  <script>
-    function selectChoice(choice) {
-      const result = document.getElementById("result");
+</div>
 
-      if (choice === "A") {
-        result.innerHTML =
-          "<h3>A를 선택했습니다!</h3>" +
-          "<p>당신은 주인공과 같은 선택을 했습니다. " +
-          "당신이 떠나자 가족들은 집안일을 스스로 해야 했습니다.</p>";
-      } else {
-        result.innerHTML =
-          "<h3>B를 선택했습니다!</h3>" +
-          "<p>당신은 집에 남기로 했습니다. " +
-          "하지만 가족들은 여전히 당신을 돕지 않습니다.</p>";
-      }
+<script>
+const books = [
+  {
+    title: "돼지책",
+    description: "가족들은 집안일을 전혀 도와주지 않고 모든 일을 당신에게 맡깁니다.",
+    a: "A. 가족을 떠난다.",
+    b: "B. 가족 곁에 남는다.",
+    ra: "당신은 자신의 삶을 되찾기 위해 떠났습니다. 가족들은 스스로 집안일을 해야 한다는 사실을 깨닫습니다.",
+    rb: "당신은 가족 곁에 남았습니다. 하지만 가족들이 함께 책임을 나누도록 대화할 필요가 있습니다."
+  },
+  {
+    title: "미운 오리 새끼",
+    description: "다른 동물들에게 외모가 다르다는 이유로 놀림받는 오리 새끼. 당신이라면 어떻게 하겠습니까?",
+    a: "A. 새로운 곳으로 떠난다.",
+    b: "B. 지금 있는 곳에 남는다.",
+    ra: "오리 새끼는 새로운 세상에서 자신을 이해해 주는 존재들을 만날 기회를 얻습니다.",
+    rb: "오리 새끼는 그곳에 남아 자신을 있는 그대로 받아들여 주기를 기다립니다."
+  },
+  {
+    title: "아낌없이 주는 나무",
+    description: "소년은 자라면서 나무에게 계속해서 더 많은 것을 요구합니다. 나무는 어떻게 해야 할까요?",
+    a: "A. 계속해서 모든 것을 내어준다.",
+    b: "B. 자신의 것을 지키기로 한다.",
+    ra: "나무는 소년에게 계속 도움을 줍니다. 하지만 나무 자신을 돌보는 일도 중요하다는 생각이 남습니다.",
+    rb: "나무는 자신의 한계를 지키기로 합니다. 소년은 다른 방법으로 필요한 것을 찾아야 합니다."
+  },
+  {
+    title: "피노키오",
+    description: "피노키오는 여러 잘못을 저지른 뒤 제페토와 다시 만나게 됩니다. 제페토는 어떻게 해야 할까요?",
+    a: "A. 피노키오를 용서한다.",
+    b: "B. 먼저 잘못을 반성하게 한다.",
+    ra: "제페토는 피노키오에게 다시 기회를 줍니다. 두 사람은 서로를 이해하기 위해 노력합니다.",
+    rb: "제페토는 피노키오가 자신의 행동을 돌아보도록 합니다. 신뢰를 회복하려면 시간이 필요합니다."
+  },
+  {
+    title: "헨젤과 그레텔",
+    description: "숲속에서 과자로 만들어진 신기한 집을 발견했습니다. 당신은 어떻게 하겠습니까?",
+    a: "A. 과자 집을 먹어 본다.",
+    b: "B. 위험할 수 있으니 먹지 않는다.",
+    ra: "당신은 달콤한 유혹에 이끌려 과자 집에 다가갔습니다. 하지만 낯선 장소에서는 조심해야 합니다.",
+    rb: "당신은 낯선 장소를 경계하고 다른 안전한 길을 찾아보기로 합니다."
+  },
+  {
+    title: "바깥은 여름 - 노찬성과 에반",
+    description: "휴게소에서 수상한 자루를 발견했습니다. 당신은 어떻게 행동하겠습니까?",
+    a: "A. 직접 확인하려고 다가간다.",
+    b: "B. 주변 어른이나 직원에게 알린다.",
+    ra: "당신은 상황을 직접 확인하려 합니다. 하지만 위험할 수 있는 상황에서는 혼자 행동하지 않는 것이 중요합니다.",
+    rb: "당신은 직원에게 상황을 알립니다. 안전하게 도움을 요청하는 선택입니다."
+  },
+  {
+    title: "어떤 결심",
+    description: "어린 시절 힘든 일을 겪은 강주하. 부모님에게 그 일을 말할지 고민하고 있습니다.",
+    a: "A. 믿을 수 있는 어른에게 알린다.",
+    b: "B. 혼자 고민하며 시간을 보낸다.",
+    ra: "강주하는 자신을 믿고 도와줄 수 있는 어른에게 이야기하기로 합니다. 도움을 요청하는 것은 용기 있는 행동입니다.",
+    rb: "강주하는 아직 말할 준비가 되지 않았습니다. 하지만 혼자 감당하지 않아도 되며, 안전한 사람에게 도움을 요청할 수 있습니다."
+  },
+  {
+    title: "마션",
+    description: "화성에서 어렵게 키우던 감자 농작물이 망가졌습니다. 마크 와트니는 어떻게 해야 할까요?",
+    a: "A. 다시 재배 방법을 찾아 도전한다.",
+    b: "B. 농사 계획을 포기하고 다른 방법을 찾는다.",
+    ra: "마크는 실패의 원인을 분석하고 다시 도전할 방법을 찾습니다.",
+    rb: "마크는 기존 계획을 중단하고 새로운 생존 방법을 모색합니다."
+  },
+  {
+    title: "무지개 물고기",
+    description: "다른 물고기들이 반짝이는 비늘을 하나 나누어 달라고 부탁합니다.",
+    a: "A. 반짝이는 비늘을 나누어 준다.",
+    b: "B. 비늘을 나누어 주지 않는다.",
+    ra: "무지개 물고기는 친구들과 반짝이는 비늘을 나누며 나눔의 기쁨을 알게 됩니다.",
+    rb: "무지개 물고기는 자신의 소중한 것을 지키기로 합니다. 자신의 마음과 다른 사람의 마음을 함께 생각해 볼 수 있습니다."
+  },
+  {
+    title: "운수 좋은 날",
+    description: "아픈 아내가 오늘은 집에 있어 달라고 부탁합니다. 김 첨지는 어떻게 해야 할까요?",
+    a: "A. 아내 곁에 남는다.",
+    b: "B. 돈을 벌기 위해 일을 나간다.",
+    ra: "김 첨지는 아내 곁에 남기로 합니다. 가족과 함께하는 시간의 소중함을 생각하게 됩니다.",
+    rb: "김 첨지는 생계를 위해 일을 나갑니다. 작품은 그의 선택이 가져온 비극을 통해 가난과 가족의 문제를 생각하게 합니다."
+  },
+  {
+    title: "소년이 온다",
+    description: "동호는 광주에서 위험한 상황에 놓인 친구를 걱정합니다. 어떻게 행동해야 할까요?",
+    a: "A. 친구를 돕기 위해 나선다.",
+    b: "B. 안전한 곳에서 도움을 요청한다.",
+    ra: "동호는 친구를 돕고자 하는 마음을 행동으로 옮기려 합니다. 타인을 향한 연대의 의미를 생각하게 합니다.",
+    rb: "동호는 자신의 안전을 고려하며 도움을 요청합니다. 위험한 상황에서는 주변의 안전한 도움을 구하는 것도 중요합니다."
+  },
+  {
+    title: "이상 - 날개",
+    description: "주인공은 자신이 알고 있던 사실과 현실 사이의 차이를 발견합니다. 어떻게 해야 할까요?",
+    a: "A. 현실을 외면하지 않고 진실을 알아본다.",
+    b: "B. 당장은 혼란스러운 상황에서 벗어나 휴식을 취한다.",
+    ra: "주인공은 현실을 직면하고 자신이 처한 상황을 이해하려 합니다.",
+    rb: "주인공은 잠시 멈추어 생각을 정리합니다. 어려운 상황에서는 안전한 도움을 구하는 것도 방법입니다."
+  },
+  {
+    title: "꺼삐딴 리",
+    description: "주인공은 자신의 출세를 위해 권력에 협력할 기회를 얻습니다. 당신이라면 어떻게 하겠습니까?",
+    a: "A. 자신의 이익을 위해 협력한다.",
+    b: "B. 양심과 신념을 지킨다.",
+    ra: "주인공은 개인적인 성공을 선택합니다. 그 선택이 사회와 역사에 어떤 영향을 주는지 생각하게 합니다.",
+    rb: "주인공은 자신의 신념을 지키려 합니다. 개인의 이익과 사회적 책임 사이의 갈등을 생각하게 합니다."
+  },
+  {
+    title: "이방인",
+    description: "뫼르소는 어머니의 관이 닫히기 전 마지막으로 얼굴을 볼 기회를 마주합니다.",
+    a: "A. 마지막 모습을 바라본다.",
+    b: "B. 바라보지 않는다.",
+    ra: "뫼르소는 어머니의 마지막 모습을 바라봅니다. 죽음과 감정 표현의 의미를 생각하게 합니다.",
+    rb: "뫼르소는 마지막 모습을 바라보지 않습니다. 그의 태도와 사회의 시선 사이의 차이를 생각하게 합니다."
+  },
+  {
+    title: "변신",
+    description: "그레고르가 벌레의 모습으로 변한 뒤 가족들은 그를 어떻게 대해야 할지 고민합니다.",
+    a: "A. 그레고르를 가족으로 받아들인다.",
+    b: "B. 그레고르와 거리를 둔다.",
+    ra: "가족들은 그레고르를 가족으로 받아들이려 노력합니다. 서로를 이해하는 마음의 중요성을 보여 줍니다.",
+    rb: "가족들은 그레고르와 거리를 둡니다. 이 선택은 가족 간의 소통과 소외를 생각하게 합니다."
+  },
+  {
+    title: "거미줄",
+    description: "죄인은 거미줄을 타고 올라갈 기회를 얻습니다. 다른 사람들을 밀어내야 할까요?",
+    a: "A. 다른 사람들을 밀어내지 않고 함께 올라간다.",
+    b: "B. 자신만 올라가기 위해 다른 사람들을 밀어낸다.",
+    ra: "죄인은 다른 사람들과 함께하려 합니다. 타인을 배려하는 마음의 의미를 보여 줍니다.",
+    rb: "죄인은 자신만 살기 위해 다른 사람들을 밀어내려 합니다. 이기심이 어떤 결과를 가져오는지 생각하게 합니다."
+  }
+];
 
-      result.style.display = "block";
-    }
-  </script>
+const menu = document.getElementById("menu");
+const story = document.getElementById("story");
+const bookList = document.getElementById("bookList");
+const result = document.getElementById("result");
 
+books.forEach((book, index) => {
+  const button = document.createElement("button");
+  button.className = "book";
+  button.textContent = (index + 1) + ". " + book.title;
+  button.onclick = () => openBook(index);
+  bookList.appendChild(button);
+});
+
+function openBook(index) {
+  const book = books[index];
+
+  menu.style.display = "none";
+  story.style.display = "block";
+  result.style.display = "none";
+
+  document.getElementById("title").textContent = book.title;
+  document.getElementById("description").textContent =
+    book.description;
+
+  document.getElementById("choiceA").textContent = book.a;
+  document.getElementById("choiceB").textContent = book.b;
+
+  document.getElementById("choiceA").onclick =
+    () => showResult(book.ra);
+
+  document.getElementById("choiceB").onclick =
+    () => showResult(book.rb);
+}
+
+function showResult(message) {
+  result.textContent = message;
+  result.style.display = "block";
+}
+
+function goBack() {
+  story.style.display = "none";
+  menu.style.display = "block";
+}
+</script>
 </body>
 </html>
